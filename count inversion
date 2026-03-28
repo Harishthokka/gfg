@@ -1,0 +1,46 @@
+class Solution {
+    static int Merge(int arr[],int l,int mid,int u){
+        int c[]=new int[u-l+1];
+        int i=l,j=mid+1,k=0,inversion=0;
+        while(i<=mid && j<=u){
+            if(arr[i]<=arr[j]){
+                c[k]=arr[i];
+                i++;k++;
+            }
+            else{
+                c[k]=arr[j];
+                j++;
+                k++;
+                inversion+=(mid-i+1);
+            }
+        }    
+        while(i<=mid){
+            c[k]=arr[i];
+            i++;
+            k++;
+        }
+        while(j<=u){
+            c[k]=arr[j];
+            j++;
+            k++;
+        }
+        for(int x=0;x<c.length;x++){
+            arr[l+x]=c[x];
+        }
+        return inversion;
+    }
+    static int Mergsort(int arr[],int l,int u){
+        int count=0;
+        if(l<u){
+            int mid=l+(u-l)/2;
+            count+=Mergsort(arr,l,mid);
+            count+=Mergsort(arr,mid+1,u);
+            count+=Merge(arr,l,mid,u);
+        }
+        return count;
+    }
+    static int inversionCount(int arr[]) {
+        // Code Here
+        return Mergsort(arr,0,arr.length-1);
+    }
+}
